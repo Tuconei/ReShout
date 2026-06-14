@@ -1,0 +1,13 @@
+{
+  "Author": "Tuconei",
+  "Name": "ReShout",
+  "Punchline": "Schedule repeatable shout and yell macros for venue work.",
+  "Description": "Create multiline shout or yell messages and run them on minute intervals or at specific local times. Open with /reshout.",
+  "ApplicableVersion": "any",
+  "Tags": [
+    "shout",
+    "yell",
+    "venue",
+    "schedule"
+  ]
+}
