@@ -15,6 +15,7 @@ public sealed class MainWindow : Window, IDisposable
     private string localTimesText = string.Empty;
     private string validationError = string.Empty;
     private Guid? pendingDelete;
+    private bool openDeleteConfirmation;
 
     public MainWindow(Plugin plugin)
         : base("ReShout###ReShoutMain")
@@ -224,14 +225,22 @@ public sealed class MainWindow : Window, IDisposable
             if (ImGui.Button("Delete"))
             {
                 pendingDelete = editing.Id;
-                ImGui.OpenPopup("Delete schedule?");
+                openDeleteConfirmation = true;
             }
         }
     }
 
     private void DrawDeleteConfirmation()
     {
-        if (!ImGui.BeginPopupModal("Delete schedule?", ImGuiWindowFlags.AlwaysAutoResize))
+        const string PopupId = "Delete schedule?##delete-schedule-confirmation";
+
+        if (openDeleteConfirmation)
+        {
+            ImGui.OpenPopup(PopupId);
+            openDeleteConfirmation = false;
+        }
+
+        if (!ImGui.BeginPopupModal(PopupId, ImGuiWindowFlags.AlwaysAutoResize))
         {
             return;
         }
@@ -239,7 +248,7 @@ public sealed class MainWindow : Window, IDisposable
         ImGui.TextWrapped("Delete this schedule permanently?");
         ImGui.Spacing();
 
-        if (ImGui.Button("Delete"))
+        if (ImGui.Button("Delete##confirm-delete-schedule"))
         {
             if (pendingDelete.HasValue)
             {
@@ -252,7 +261,7 @@ public sealed class MainWindow : Window, IDisposable
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Cancel"))
+        if (ImGui.Button("Cancel##cancel-delete-schedule"))
         {
             pendingDelete = null;
             ImGui.CloseCurrentPopup();
